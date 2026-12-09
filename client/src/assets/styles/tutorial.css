@@ -47,15 +47,17 @@
 
 .tutorial-cpt-sample {
     /* background: var(--modal-layout); */
-    border: var(--deep-blue) solid 1px;
+    /* border: darkcyan solid 1px; */
     border-radius: .15rem;
-    box-shadow: 0 0 .25rem #222;
-    padding: .33rem;
+    box-shadow: 0 0 .25rem darkcyan;
+    text-shadow: 0 0 .1rem black;
+    padding: .33rem .66rem;
 }
 
 #tutorial-indicator {
     cursor: pointer;
     font-size: 2rem;
+    text-shadow: 0 0 .1rem black;
 }
 
 #tutorial-steps {
@@ -82,6 +84,19 @@
     height: 24vh;
     width: 22vw;
     z-index: 2;
+}
+
+.tutorial-controls {
+  flex-wrap: wrap;
+}
+
+.tutorial-controls .btn-instruction {
+  margin: .2rem;
+}
+
+.tutorial-controls .btn-instruction:disabled {
+  cursor: not-allowed;
+  opacity: .6;
 }
 
 #tutorial:hover {
@@ -281,10 +296,10 @@ esquerda -> box-shadow: aqui negativo - - -;
 direita -> box-shadow: aqui positivo - - -;
 */
 @keyframes tutorial-shake {
-  0%, 100% { transform: translateX(0); box-shadow: 0 -.4rem .3rem black; border-radius: .22rem; padding: .22rem;}
-  20% { transform: translateX(-3px); box-shadow: .4rem 0 .3rem rgb(0, 128, 28);  border-radius: .22rem; padding: .22rem;}
-  40% { transform: translateX(3px); box-shadow: 0 .4rem .3rem rgb(0, 55, 255); border-radius: .22rem; padding: .22rem;}
-  60% { transform: translateX(-3px); box-shadow: -.4rem 0 .3rem rgb(255, 28, 28);  border-radius: .22rem; padding: .22rem;}
+  0%, 100% { transform: translateX(0); box-shadow: 0 -.2rem .1rem black; border-radius: .22rem; padding: .22rem;}
+  20% { transform: translateX(-2px); box-shadow: .2rem 0 .1rem rgb(0, 128, 64);  border-radius: .22rem; padding: .22rem;}
+  40% { transform: translateX(2px); box-shadow: 0 .2rem .1rem rgb(0, 100, 255); border-radius: .22rem; padding: .22rem;}
+  60% { transform: translateX(-2px); box-shadow: -.2rem 0 .1rem rgb(255, 0, 28);  border-radius: .22rem; padding: .22rem;}
 }
 
 @keyframes tutorial-shake-v2 {

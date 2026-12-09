@@ -21,6 +21,11 @@
     transform-origin: center;
 }
 
+.indicator-left-down {
+    transform: rotate(140deg);
+    transform-origin: center;
+}
+
 .info {
     cursor: pointer;
     font-size: 2rem;

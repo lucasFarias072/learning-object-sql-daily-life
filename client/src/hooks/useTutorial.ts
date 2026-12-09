@@ -13,9 +13,14 @@ export function useTutorial() {
   const forwardLabel = isLastStep ? 'encerrar' : 'prosseguir'
 
   const start = useCallback(() => setStepIndex(0), [])
+  const close = useCallback(() => setStepIndex(-1), [])
 
   const advance = useCallback(() => {
     setStepIndex((i) => (i >= tutorialSteps.length - 1 ? -1 : i + 1))
+  }, [])
+
+  const goBack = useCallback(() => {
+    setStepIndex((i) => (i > 0 ? i - 1 : i))
   }, [])
 
   const isTargetHighlighted = useCallback(
@@ -33,5 +38,17 @@ export function useTutorial() {
     actionsRef.current[key]?.(...args)
   }, [])
 
-  return { active, currentStep, forwardLabel, start, advance, isTargetHighlighted, registerAction, runAction }
+  return {
+    active,
+    canGoBack: stepIndex > 0,
+    currentStep,
+    forwardLabel,
+    start,
+    close,
+    advance,
+    goBack,
+    isTargetHighlighted,
+    registerAction,
+    runAction,
+  }
 }

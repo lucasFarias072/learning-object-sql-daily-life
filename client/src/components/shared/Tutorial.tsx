@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useTutorialContext } from './TutorialContext'
 
 export function Tutorial() {
-  const { active, currentStep, forwardLabel, start, advance } = useTutorialContext()
+  const { active, canGoBack, currentStep, forwardLabel, start, close, advance, goBack } = useTutorialContext()
   const [hovering, setHovering] = useState(false)
 
   return (
@@ -30,10 +30,26 @@ export function Tutorial() {
       {active && (
         <div id="tutorial-steps" className="flex column go-right gap-xsm">
           <p id="instruction">{currentStep?.instruction}</p>
-          <p id="tutorial-forward" className="btn-instruction" onClick={advance} style={{ position: 'relative', top: '0px', right: '0px' }}>
-            {forwardLabel}
-          </p>
-          
+          <div className="tutorial-controls flex row go-right gap-xsm">
+            <button type="button" className="btn-instruction btn-close" onClick={close}>
+              fechar ❌️
+            </button>
+            <button
+              type="button"
+              className="btn-instruction"
+              onClick={() => window.location.reload()}
+              aria-label="Atualizar a página"
+              title="Atualizar a página"
+            >
+              atualizar
+            </button>
+            <button type="button" className="btn-instruction" onClick={goBack} disabled={!canGoBack}>
+              voltar
+            </button>
+            <button type="button" id="tutorial-forward" className="btn-instruction" onClick={advance}>
+              {forwardLabel}
+            </button>
+          </div>
         </div>
       )}
     </>

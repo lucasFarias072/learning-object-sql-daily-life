@@ -15,12 +15,19 @@
     background: #adf;
     /* border: var(--matte-yellow) solid 1px; */
     border: #222 solid 1px;
-    border-radius: .2rem;
-    box-shadow: 0 0 .5rem #adf;
-    color: black;
+    border-radius: .1rem;
+    /* box-shadow: 0 0 .5rem #adf; */
+    color: #222;
     cursor: pointer;
-    margin: .5rem;
-    padding: .3rem .6rem;
+    margin: .4rem;
+    padding: .2rem .3rem;
+    text-shadow: 0 0 .1rem #222;
+    letter-spacing: .5px;
+}
+
+.btn-close {
+    background: crimson;
+    color: #f2f2f2;
 }
 
 .btn-notes {

@@ -317,7 +317,7 @@ export function ModulePractice() {
                         chosenQuery 
                         ? <p>{querySubject[chosenQuery.queryType]} {chosenQuery.queryId}. {chosenQuery.queryText}</p> 
                         : <div className='flex row go-center gap-mid'>
-                            <h3 style={{color: "darkcyan"}}>⮜⮜⮜</h3>
+                            <h3 className='indicator-left-down' style={{color: "darkcyan"}}>⬩➤</h3>
                             <h3 style={{color: "darkcyan"}}>Veja o tutorial</h3>
                             <h2 className='tutorial-cpt-sample'>📜</h2>
                         </div>
